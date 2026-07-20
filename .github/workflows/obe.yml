@@ -2,12 +2,16 @@ on:
   workflow_dispatch:
     inputs:
       env:
+        description: Deployment environment
         required: true
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy
-        run: |
-          echo "Selected environment: ${{ inputs.env }}"
+      - run: echo "Deploying to ${{ inputs.env }}"
