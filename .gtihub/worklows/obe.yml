@@ -1,0 +1,13 @@
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: |
+          echo "Selected environment: ${{ inputs.env }}"
